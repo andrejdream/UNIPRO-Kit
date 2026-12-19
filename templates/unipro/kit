@@ -1,0 +1,67 @@
+{% if kit_variants is not empty or kit_accessories is not empty %}
+<div class="buy-kit-section">
+    <h2 class="buy-kit-title">Купить набор</h2>
+
+    <div class="buy-kit-grid">
+
+        <div class="kit-main-product" data-id="{{ news.id }}">
+            <div class="kit-main-img">
+                <img src="{{ news.image }}" alt="{{ news.title }}">
+            </div>
+            <div class="kit-main-info">
+                {% if news.brand %}<div class="kit-brand">{{ news.brand }}</div>{% endif %}
+                <div class="kit-title">{{ news.title }}</div>
+
+                {% if kit_variants is not empty %}
+                <div class="kit-sizes">
+                    <span class="kit-sizes-label">Длина:</span>
+                    <div class="size-chips" id="main-sizes">
+                        {% for v in kit_variants %}
+                        <button type="button"
+                                class="size-chip {% if loop.first %}active{% endif %}"
+                                data-size="{{ v.size }}"
+                                data-price="{{ v.price }}"
+                                data-id="{{ v.id }}"
+                                data-sku="{{ v.sku }}"
+                                {% if not v.price or v.availability == 'Нет в наличии' %}disabled{% endif %}>
+                            {{ v.size }} мм
+                            <span class="size-price-hint">{{ v.price }} ₽</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="kit-price">
+                    <span class="kit-main-price">
+                        {% if kit_variants is not empty %}{{ kit_variants|first.price }}{% else %}{{ news.price }}{% endif %}
+                    </span> руб. <span>/1 шт</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="kit-accessories-column">
+            <div class="kit-accessories-list" id="kit-accessories-list">
+                {% for item in kit_accessories %}
+                <div class="kit-accessory-item" data-id="{{ item.id }}" data-price="{{ item.price }}">
+                    <img src="{{ item.image }}" alt="{{ item.title }}">
+                    <div class="kit-acc-title">{{ item.title }}</div>
+                    <div class="kit-acc-price">
+                        <span class="kit-acc-price-val">{{ item.price }}</span> руб. <span>/1 шт</span>
+                    </div>
+                    <button type="button" class="kit-remove-btn" aria-label="Убрать">✕</button>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="kit-summary-box">
+                <div class="kit-total-price" id="kit-total-price">0 руб.</div>
+                <button type="button" class="kit-buy-btn" id="kit-buy-btn">
+                    <span>🛒</span><span class="kit-buy-text">Купить набор</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endif %}
